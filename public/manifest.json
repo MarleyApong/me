@@ -1,11 +1,11 @@
 {
-  "name": "APONG MARLEY - Portfolio",
-  "short_name": "AM Portfolio",
-  "description": "Fullstack JavaScript/TypeScript Developer",
+  "name": "Marley Apong",
+  "short_name": "Marley Apong",
+  "description": "Développeur fullstack et data analyst",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#f5a623",
+  "background_color": "#fdfcf9",
+  "theme_color": "#fdfcf9",
   "orientation": "portrait-primary",
   "icons": [
     {

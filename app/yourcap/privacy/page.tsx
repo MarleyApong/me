@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Politique de Confidentialité — YourCap",
+  title: "Politique de confidentialité | YourCap",
   description: "Politique de confidentialité de l'application YourCap.",
   robots: { index: true, follow: true },
 }
@@ -32,54 +32,45 @@ const sections = [
     title: "6. Suppression des données",
     body: "Vous pouvez supprimer toutes vos données à tout moment via l'option « Supprimer mon compte » dans les paramètres, ou en désinstallant l'application.",
   },
-  {
-    title: "7. Contact",
-    body: null,
-  },
 ]
 
 export default function YourCapPrivacyPage() {
   return (
-    <div className="pt-24">
-      <section className="mx-auto max-w-3xl px-6 py-20 md:px-12">
-        <p className="font-display text-xs tracking-[0.2em] text-accent mb-4">YOURCAP</p>
-        <h1 className="font-display text-5xl tracking-wide text-foreground mb-2">
-          CONFIDENTIALITÉ
+    <>
+      <p className="small" style={{ margin: "0 0 40px" }}>
+        <Link href="/yourcap">&larr; YourCap</Link>
+      </p>
+
+      <header style={{ marginBottom: 40 }}>
+        <p className="muted small" style={{ margin: "0 0 4px" }}>YourCap</p>
+        <h1 style={{ margin: 0, fontSize: 30, fontWeight: 600, lineHeight: 1.2 }}>
+          Politique de confidentialité
         </h1>
-        <p className="text-muted text-sm mb-14">Dernière mise à jour : 17 avril 2026</p>
+        <p className="muted small" style={{ margin: "8px 0 0" }}>
+          Dernière mise à jour : 17 avril 2026
+        </p>
+      </header>
 
-        <div className="space-y-10">
-          {sections.map((s) => (
-            <div key={s.title} className="border-t border-card-border pt-8">
-              <h2 className="text-lg font-bold text-foreground mb-3">
-                {s.title}
-              </h2>
-              {s.body ? (
-                <p className="text-muted leading-relaxed">{s.body}</p>
-              ) : (
-                <p className="text-muted leading-relaxed">
-                  Pour toute question concernant cette politique :{" "}
-                  <a
-                    href="mailto:marlexapong90@gmail.com"
-                    className="text-accent hover:underline"
-                  >
-                    marlexapong90@gmail.com
-                  </a>
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
+      {sections.map((s) => (
+        <section key={s.title} style={{ marginTop: 36 }}>
+          <h2 style={{ fontSize: 19, marginBottom: 8 }}>{s.title}</h2>
+          <p style={{ margin: 0 }}>{s.body}</p>
+        </section>
+      ))}
 
-        <div className="mt-16 pt-8 border-t border-card-border">
-          <Link
-            href="/yourcap"
-            className="font-display text-xs tracking-widest text-muted transition-colors hover:text-accent"
-          >
-            &larr; YOURCAP
-          </Link>
-        </div>
+      <section style={{ marginTop: 36 }}>
+        <h2 style={{ fontSize: 19, marginBottom: 8 }}>7. Contact</h2>
+        <p style={{ margin: 0 }}>
+          Pour toute question concernant cette politique :{" "}
+          <a href="mailto:marlexapong90@gmail.com">marlexapong90@gmail.com</a>
+        </p>
       </section>
-    </div>
+
+      <footer className="footer">
+        <p>
+          <Link href="/yourcap">Retour à YourCap</Link>
+        </p>
+      </footer>
+    </>
   )
 }

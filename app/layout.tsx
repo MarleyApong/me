@@ -1,26 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Poppins } from "next/font/google";
+import { Literata } from "next/font/google";
 import "./globals.css";
 import SwRegister from "./components/sw-register";
 
-const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const anton = Anton({
-  weight: "400",
-  variable: "--font-anton",
+const literata = Literata({
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-literata",
   subsets: ["latin"],
   display: "swap",
 });
 
 const siteUrl = "https://mlya.me";
-const title = "ASSOH APONG MARLEY WALTER | Fullstack Developer";
+const title = "Marley Apong | Développeur fullstack et data analyst";
 const description =
-  "Portfolio of ASSOH APONG MARLEY WALTER — Fullstack JavaScript/TypeScript Developer with 4+ years of experience building modern web & mobile applications.";
+  "Marley Apong, développeur fullstack JavaScript / TypeScript et data analyst à Douala. Applications web et mobiles, de l'interface au déploiement.";
 
 export const metadata: Metadata = {
   title,
@@ -28,13 +22,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   manifest: "/manifest.json",
   keywords: [
-    "Fullstack Developer",
+    "Développeur fullstack",
+    "Data analyst",
     "JavaScript",
     "TypeScript",
     "React",
     "Next.js",
-    "Node.js",
-    "Portfolio",
+    "NestJS",
+    "Douala",
+    "Cameroun",
     "ASSOH APONG MARLEY WALTER",
   ],
   authors: [{ name: "ASSOH APONG MARLEY WALTER", url: siteUrl }],
@@ -46,13 +42,13 @@ export const metadata: Metadata = {
     url: siteUrl,
     title,
     description,
-    siteName: "MLYA Portfolio",
+    siteName: "Marley Apong",
     images: [
       {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ASSOH APONG MARLEY WALTER - Fullstack Developer",
+        alt: "Marley Apong, développeur fullstack",
       },
     ],
   },
@@ -63,24 +59,19 @@ export const metadata: Metadata = {
     images: ["/images/og-image.png"],
   },
   robots: { index: true, follow: true },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: "MLYA Portfolio",
-  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d0d0d",
+  themeColor: "#fdfcf9",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${anton.variable}`}>
-      <body className="antialiased">
-        <div id="main-content">{children}</div>
+    <html lang="fr" className={literata.variable}>
+      <body>
+        {children}
         <SwRegister />
       </body>
     </html>

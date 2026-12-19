@@ -70,7 +70,7 @@ export default function Home() {
     <main className="page">
       <header className="header">
         <Image
-          src="/images/portrait-hero.png"
+          src="/images/portrait.png"
           alt={t.portraitAlt}
           width={88}
           height={88}
@@ -128,6 +128,13 @@ export default function Home() {
             return (
               <div key={project.name}>
                 <h3>
+                  <Image
+                    src={project.icon}
+                    alt=""
+                    width={22}
+                    height={22}
+                    className="project-icon"
+                  />
                   {internal ? (
                     <Link href={project.href}>{project.name}</Link>
                   ) : (

@@ -4,6 +4,7 @@ export interface Project {
   name: string;
   href: string;
   label: string;
+  icon: string;
   desc: string;
 }
 
@@ -59,24 +60,28 @@ export const CONTENT = {
         name: "GBPAY",
         href: "https://gbpayme.com",
         label: "gbpayme.com",
+        icon: "/images/projects/gbpay.png",
         desc: "Plateforme de paiement pour les microfinances, fintechs et réseaux d'agents de la zone CEMAC. Je travaille sur l'interface en Next.js, TypeScript et shadcn/ui.",
       },
       {
         name: "BetaSMS",
         href: "https://betasms.io",
         label: "betasms.io",
+        icon: "/images/projects/betasms.png",
         desc: "Envoi de SMS en masse et par API pour les entreprises au Cameroun : campagnes programmées, suivi en temps réel, modèles de messages, webhooks. J'ai réalisé seul le site internet et développé l'application en équipe.",
       },
       {
         name: "Better Planning",
         href: LINKS.betterPlanning,
         label: "betterplanning.net",
+        icon: "/images/projects/betterplanning.png",
         desc: "Le site de Better Planning, éditeur de logiciels bancaires pour la microfinance en Afrique centrale et de l'Ouest. Je l'ai conçu et développé seul.",
       },
       {
         name: "YourCap",
         href: "/yourcap",
         label: "application Android",
+        icon: "/images/projects/yourcap.png",
         desc: "Application mobile de suivi des dettes, publiée sur le Play Store. React Native, Expo et SQLite, entièrement hors ligne. Projet personnel.",
       },
     ] as Project[],
@@ -142,24 +147,28 @@ export const CONTENT = {
         name: "GBPAY",
         href: "https://gbpayme.com",
         label: "gbpayme.com",
+        icon: "/images/projects/gbpay.png",
         desc: "Payment platform for microfinance institutions, fintechs and agent networks in the CEMAC region. I work on the interface with Next.js, TypeScript and shadcn/ui.",
       },
       {
         name: "BetaSMS",
         href: "https://betasms.io",
         label: "betasms.io",
+        icon: "/images/projects/betasms.png",
         desc: "Bulk and API SMS delivery for businesses in Cameroon: scheduled campaigns, real-time tracking, message templates, webhooks. I built the website on my own and developed the application with the team.",
       },
       {
         name: "Better Planning",
         href: LINKS.betterPlanning,
         label: "betterplanning.net",
+        icon: "/images/projects/betterplanning.png",
         desc: "The website of Better Planning, a banking software company serving microfinance in Central and West Africa. I designed and built it on my own.",
       },
       {
         name: "YourCap",
         href: "/yourcap",
         label: "Android app",
+        icon: "/images/projects/yourcap.png",
         desc: "Mobile debt-tracking app, published on the Play Store. React Native, Expo and SQLite, fully offline. Personal project.",
       },
     ] as Project[],

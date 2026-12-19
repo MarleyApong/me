@@ -7,6 +7,9 @@ import { CONTENT, LINKS, type Lang, type TimelineItem } from "../lib/content";
 
 const STORAGE_KEY = "mlya.lang";
 
+// Icônes des projets masquées pour l'instant : passer à true pour les réafficher.
+const SHOW_PROJECT_ICONS = false;
+
 // Langue choisie, gardée dans localStorage. Le rendu serveur est toujours en français.
 const langListeners = new Set<() => void>();
 
@@ -26,6 +29,44 @@ function readLang(): Lang {
 function writeLang(lang: Lang) {
   localStorage.setItem(STORAGE_KEY, lang);
   langListeners.forEach((listener) => listener());
+}
+
+// Thème : "auto" suit l'appareil (même en direct), "light" et "dark" sont forcés.
+// Le choix forcé est gardé dans localStorage ; "auto" = pas de valeur gardée.
+// L'attribut data-theme sur <html> est posé avant le rendu par app/layout.tsx.
+type ThemePref = "auto" | "light" | "dark";
+const THEME_KEY = "mlya.theme";
+const THEME_ORDER: ThemePref[] = ["auto", "light", "dark"];
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+const themeListeners = new Set<() => void>();
+
+function readThemePref(): ThemePref {
+  const saved = localStorage.getItem(THEME_KEY);
+  return saved === "light" || saved === "dark" ? saved : "auto";
+}
+
+function applyTheme() {
+  const pref = readThemePref();
+  const dark = pref === "auto" ? window.matchMedia(DARK_QUERY).matches : pref === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener);
+  // En mode auto, suivre l'appareil quand il change de mode
+  const media = window.matchMedia(DARK_QUERY);
+  media.addEventListener("change", applyTheme);
+  return () => {
+    themeListeners.delete(listener);
+    media.removeEventListener("change", applyTheme);
+  };
+}
+
+function writeThemePref(pref: ThemePref) {
+  if (pref === "auto") localStorage.removeItem(THEME_KEY);
+  else localStorage.setItem(THEME_KEY, pref);
+  applyTheme();
+  themeListeners.forEach((listener) => listener());
 }
 
 function Timeline({ items }: { items: readonly TimelineItem[] }) {
@@ -66,8 +107,13 @@ export default function Home() {
 
   const switchLang = () => writeLang(t.switchLang);
 
+  const themePref = useSyncExternalStore(subscribeTheme, readThemePref, (): ThemePref => "auto");
+  const switchTheme = () =>
+    writeThemePref(THEME_ORDER[(THEME_ORDER.indexOf(themePref) + 1) % THEME_ORDER.length]);
+  const themeLabel = t.theme[themePref];
+
   return (
-    <main className="page">
+    <main className="page home">
       <header className="header">
         <Image
           src="/images/portrait.png"
@@ -77,14 +123,13 @@ export default function Home() {
           className="portrait"
           priority
         />
-        <div style={{ flex: "1 1 260px" }}>
+        <div>
           <h1>{t.name}</h1>
           <p className="muted">{t.tagline}</p>
-          <p className="small">
+          <p className="small links">
             <a href={LINKS.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <span className="muted">{" · "}</span>
             <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
@@ -98,7 +143,15 @@ export default function Home() {
             {item.label}
           </a>
         ))}
-        <button type="button" className="lang" onClick={switchLang} lang={t.switchLang}>
+        <button
+          type="button"
+          className="lang"
+          onClick={switchTheme}
+          aria-label={`${t.theme.label} ${themeLabel}`}
+        >
+          {themeLabel}
+        </button>
+        <button type="button" className="lang lang--next" onClick={switchLang} lang={t.switchLang}>
           {t.switchLabel}
         </button>
       </nav>
@@ -128,22 +181,26 @@ export default function Home() {
             return (
               <div key={project.name}>
                 <h3>
-                  <Image
-                    src={project.icon}
-                    alt=""
-                    width={22}
-                    height={22}
-                    className="project-icon"
-                  />
-                  {internal ? (
-                    <Link href={project.href}>{project.name}</Link>
-                  ) : (
-                    <a href={project.href} target="_blank" rel="noopener noreferrer">
-                      {project.name}
-                    </a>
-                  )}{" "}
-                  <span className="muted" style={{ fontWeight: 400 }}>
-                    · {project.label}
+                  <span className="project-name">
+                    {SHOW_PROJECT_ICONS && (
+                      <Image
+                        src={project.icon}
+                        alt=""
+                        width={project.iconSize?.[0] ?? 18}
+                        height={project.iconSize?.[1] ?? 18}
+                        className="project-icon"
+                      />
+                    )}
+                    {internal ? (
+                      <Link href={project.href}>{project.name}</Link>
+                    ) : (
+                      <a href={project.href} target="_blank" rel="noopener noreferrer">
+                        {project.name}
+                      </a>
+                    )}
+                  </span>
+                  <span className="muted project-label">
+                    {project.label}
                   </span>
                 </h3>
                 <p>{project.desc}</p>
@@ -171,7 +228,19 @@ export default function Home() {
 
       <section id="outils" aria-labelledby="outils-title">
         <h2 id="outils-title">{t.toolsTitle}</h2>
-        <p style={{ margin: 0 }}>{t.tools}</p>
+        <ul className="tools">
+          {t.tools.map((tool) => (
+            <li key={tool.name}>
+              <a href={tool.href} target="_blank" rel="noopener noreferrer">
+                {tool.name}
+              </a>
+              <span className="muted tool-note">{tool.note}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small" style={{ margin: "20px 0 0" }}>
+          {t.toolsMore}
+        </p>
       </section>
 
       <section id="contact" aria-labelledby="contact-title">

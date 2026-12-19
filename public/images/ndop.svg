@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Motif ndop : tissu indigo, motifs blancs cousus, en grille de carrés -->
+  <rect width="160" height="160" fill="#1b2a5c"/>
+  <g fill="none" stroke="#f1ede2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Grille cousue -->
+    <path d="M0 1.5H160M0 81.5H160M1.5 0V160M81.5 0V160" stroke-dasharray="5 5"/>
+
+    <!-- Case 1 : losanges emboîtés -->
+    <path d="M41 10L71 40L41 70L11 40Z"/>
+    <path d="M41 22L59 40L41 58L23 40Z"/>
+    <path d="M41 34L47 40L41 46L35 40Z" fill="#f1ede2"/>
+
+    <!-- Case 2 : croix et triangles aux coins -->
+    <path d="M121 14V68M94 41H148"/>
+    <path d="M97 17L109 17L97 29Z M145 17L133 17L145 29Z M97 65L109 65L97 53Z M145 65L133 65L145 53Z" fill="#f1ede2"/>
+    <circle cx="121" cy="41" r="7"/>
+
+    <!-- Case 3 : zigzags -->
+    <path d="M10 100L20 92L30 100L40 92L50 100L60 92L70 100"/>
+    <path d="M10 120L20 112L30 120L40 112L50 120L60 112L70 120"/>
+    <path d="M10 140L20 132L30 140L40 132L50 140L60 132L70 140"/>
+  </g>
+
+  <!-- Case 4 : damier -->
+  <g fill="#f1ede2">
+    <rect x="97" y="97" width="12" height="12"/>
+    <rect x="121" y="97" width="12" height="12"/>
+    <rect x="109" y="109" width="12" height="12"/>
+    <rect x="133" y="109" width="12" height="12"/>
+    <rect x="97" y="121" width="12" height="12"/>
+    <rect x="121" y="121" width="12" height="12"/>
+    <rect x="109" y="133" width="12" height="12"/>
+    <rect x="133" y="133" width="12" height="12"/>
+  </g>
+</svg>

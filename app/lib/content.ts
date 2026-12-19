@@ -5,7 +5,15 @@ export interface Project {
   href: string;
   label: string;
   icon: string;
+  /** Taille affichée de l'icône [largeur, hauteur], 18x18 par défaut */
+  iconSize?: readonly [number, number];
   desc: string;
+}
+
+export interface Tool {
+  name: string;
+  href: string;
+  note: string;
 }
 
 export interface TimelineItem {
@@ -29,6 +37,7 @@ export { LINKS };
 export const CONTENT = {
   fr: {
     switchLabel: "English",
+    theme: { label: "Thème :", auto: "Auto", light: "Clair", dark: "Sombre" },
     switchLang: "en",
     name: "Marley Apong",
     tagline: "Développeur fullstack et data analyst, à Douala.",
@@ -48,7 +57,7 @@ export const CONTENT = {
       before: "Depuis avril 2023, je travaille chez ",
       link: "Better Planning",
       after:
-        ", à Douala, sur des produits utilisés par des institutions financières d'Afrique centrale. Je reste ouvert à de nouveaux projets, en freelance ou à distance.",
+        ", à Douala, sur des produits utilisés par des institutions financières d'Afrique centrale, comme le core banking, l'internet banking et la finance islamique. J'y suis aussi lead sur certains projets, et je participe au déploiement et à la sécurité des applications. Je reste ouvert à de nouveaux projets, en freelance ou à distance.",
     },
     motto: {
       before: "Ma règle de travail tient en une phrase : ",
@@ -75,6 +84,7 @@ export const CONTENT = {
         href: LINKS.betterPlanning,
         label: "betterplanning.net",
         icon: "/images/projects/betterplanning.png",
+        iconSize: [67, 24],
         desc: "Le site de Better Planning, éditeur de logiciels bancaires pour la microfinance en Afrique centrale et de l'Ouest. Je l'ai conçu et développé seul.",
       },
       {
@@ -99,8 +109,22 @@ export const CONTENT = {
     ] as TimelineItem[],
     languages: "Langues : français (langue maternelle), anglais (bon niveau écrit, oral fonctionnel).",
     toolsTitle: "Outils",
-    tools:
-      "Au quotidien : TypeScript, React, Next.js, Tailwind, NestJS, Express, PostgreSQL, Prisma, Docker et Git. Selon les projets : React Native, FastAPI, MySQL, SQL Server, Jenkins, Nginx. Pour l'hébergement : AWS, Contabo, Coolify, Vercel et des VPS sous Linux. Côté données : Python, Pandas, NumPy, Matplotlib et SQL pour explorer, nettoyer et analyser.",
+    tools: [
+      { name: "TypeScript", href: "https://www.typescriptlang.org", note: "Ma règle de base, sur le front comme sur le back" },
+      { name: "React", href: "https://react.dev", note: "La base de toutes mes interfaces web" },
+      { name: "Next.js", href: "https://nextjs.org", note: "Mon framework par défaut pour le web, ce site compris" },
+      { name: "React Native", href: "https://reactnative.dev", note: "Avec Expo, pour mes applications mobiles comme YourCap" },
+      { name: "Tailwind CSS", href: "https://tailwindcss.com", note: "Pour styler vite sans quitter le composant" },
+      { name: "NestJS", href: "https://nestjs.com", note: "Mon choix pour les API qui doivent durer" },
+      { name: "Spring Boot", href: "https://spring.io/projects/spring-boot", note: "Quand le projet demande du Java côté serveur" },
+      { name: "PostgreSQL", href: "https://www.postgresql.org", note: "Ma base de données par défaut" },
+      { name: "Prisma", href: "https://www.prisma.io", note: "Un ORM typé qui va bien avec TypeScript" },
+      { name: "Docker", href: "https://www.docker.com", note: "Pour que tout tourne pareil en local et en production" },
+      { name: "Coolify", href: "https://coolify.io", note: "Pour déployer sur mes VPS sans me compliquer la vie" },
+      { name: "Pandas", href: "https://pandas.pydata.org", note: "Avec Python, pour explorer, nettoyer et analyser les données" },
+    ] as Tool[],
+    toolsMore:
+      "Selon les projets : Express, FastAPI, MySQL, SQL Server, Jenkins et Nginx. Pour l'hébergement : AWS, Contabo, Vercel et des VPS sous Linux. Côté données : NumPy, Matplotlib et SQL.",
     contactTitle: "Contact",
     contactMail: {
       before: "Le plus simple est de m'écrire à ",
@@ -116,6 +140,7 @@ export const CONTENT = {
 
   en: {
     switchLabel: "Français",
+    theme: { label: "Theme:", auto: "Auto", light: "Light", dark: "Dark" },
     switchLang: "fr",
     name: "Marley Apong",
     tagline: "Fullstack developer and data analyst, based in Douala.",
@@ -135,7 +160,7 @@ export const CONTENT = {
       before: "Since April 2023, I have been working at ",
       link: "Better Planning",
       after:
-        " in Douala, on products used by financial institutions across Central Africa. I am still open to new projects, freelance or remote.",
+        " in Douala, on products used by financial institutions across Central Africa, such as core banking, internet banking and Islamic finance. I also lead some projects, and I take part in deploying and securing the applications. I am still open to new projects, freelance or remote.",
     },
     motto: {
       before: "My working rule fits in one sentence: ",
@@ -162,6 +187,7 @@ export const CONTENT = {
         href: LINKS.betterPlanning,
         label: "betterplanning.net",
         icon: "/images/projects/betterplanning.png",
+        iconSize: [67, 24],
         desc: "The website of Better Planning, a banking software company serving microfinance in Central and West Africa. I designed and built it on my own.",
       },
       {
@@ -186,8 +212,22 @@ export const CONTENT = {
     ] as TimelineItem[],
     languages: "Languages: French (native), English (strong written, functional spoken).",
     toolsTitle: "Tools",
-    tools:
-      "Daily: TypeScript, React, Next.js, Tailwind, NestJS, Express, PostgreSQL, Prisma, Docker and Git. Depending on the project: React Native, FastAPI, MySQL, SQL Server, Jenkins, Nginx. Hosting: AWS, Contabo, Coolify, Vercel and Linux VPS. On the data side: Python, Pandas, NumPy, Matplotlib and SQL to explore, clean and analyse.",
+    tools: [
+      { name: "TypeScript", href: "https://www.typescriptlang.org", note: "My baseline rule, on the front end and the back end" },
+      { name: "React", href: "https://react.dev", note: "The foundation of every web interface I build" },
+      { name: "Next.js", href: "https://nextjs.org", note: "My default framework for the web, this site included" },
+      { name: "React Native", href: "https://reactnative.dev", note: "With Expo, for my mobile apps like YourCap" },
+      { name: "Tailwind CSS", href: "https://tailwindcss.com", note: "To style quickly without leaving the component" },
+      { name: "NestJS", href: "https://nestjs.com", note: "My pick for APIs that need to last" },
+      { name: "Spring Boot", href: "https://spring.io/projects/spring-boot", note: "When a project calls for Java on the server" },
+      { name: "PostgreSQL", href: "https://www.postgresql.org", note: "My default database" },
+      { name: "Prisma", href: "https://www.prisma.io", note: "A typed ORM that fits TypeScript well" },
+      { name: "Docker", href: "https://www.docker.com", note: "So everything runs the same locally and in production" },
+      { name: "Coolify", href: "https://coolify.io", note: "To deploy on my VPS without the hassle" },
+      { name: "Pandas", href: "https://pandas.pydata.org", note: "With Python, to explore, clean and analyse data" },
+    ] as Tool[],
+    toolsMore:
+      "Depending on the project: Express, FastAPI, MySQL, SQL Server, Jenkins and Nginx. Hosting: AWS, Contabo, Vercel and Linux VPS. On the data side: NumPy, Matplotlib and SQL.",
     contactTitle: "Contact",
     contactMail: {
       before: "The easiest way is to write to me at ",

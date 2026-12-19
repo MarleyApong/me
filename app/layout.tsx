@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Literata } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistPixelSquare } from "geist/font/pixel/square";
 import "./globals.css";
 import SwRegister from "./components/sw-register";
 
-const literata = Literata({
-  weight: ["400", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-literata",
-  subsets: ["latin"],
-  display: "swap",
-});
+const THEME_SCRIPT = `try{var t=localStorage.getItem("mlya.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}`;
 
 const siteUrl = "https://mlya.me";
 const title = "Marley Apong | Développeur fullstack et data analyst";
@@ -62,14 +57,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdfcf9",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdfcf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#14161c" },
+  ],
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={literata.variable}>
+    <html
+      lang="fr"
+      className={`${GeistSans.variable} ${GeistPixelSquare.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Pose le thème avant l'affichage pour éviter un flash clair en mode sombre */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         {children}
         <SwRegister />

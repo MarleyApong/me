@@ -1,5 +1,5 @@
 /* ============================================================
-   Marley Apong · page personnelle
+   Marley Apong, page personnelle
    Une colonne, une police, du texte d'abord.
    ============================================================ */
 
@@ -11,7 +11,28 @@
   --link: #1d4e89;
   --link-hover: #12345e;
   --placeholder: #e7e4dc;
-  --font-text: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-geist-pixel-square), var(--font-text);
+  --ndop: #1b2a5c;
+  --title: #000;
+  --veil: rgba(253, 252, 249, 0.82);
+  --shadow: rgba(27, 42, 92, 0.08);
+  color-scheme: light;
+}
+
+/* ── Mode sombre ───────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --bg: #14161c;
+  --ink: #e4e1d8;
+  --muted: #a29e94;
+  --line: #2c2f38;
+  --link: #8db3e6;
+  --link-hover: #b8d0f2;
+  --placeholder: #2a2d35;
+  --title: #f6f4ee;
+  --veil: rgba(10, 12, 20, 0.84);
+  --shadow: rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
 }
 
 *,
@@ -68,11 +89,38 @@ button:focus-visible {
   color: var(--bg);
 }
 
+/* ── Fond ndop (accueil) ───────────────────────────────────── */
+body:has(.home) {
+  padding: clamp(28px, 6vw, 72px) clamp(0px, 3vw, 24px);
+}
+
+/* Couche fixe derrière la page : le motif ne défile pas avec le contenu.
+   (background-attachment: fixed est ignoré sur iPhone, d'où ce calque.) */
+body:has(.home)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Voile clair par-dessus le motif : le ndop tend vers le blanc */
+  background:
+    linear-gradient(var(--veil), var(--veil)),
+    var(--ndop) url("/images/ndop.svg") repeat center top / 80px 80px;
+}
+
+.page.home {
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 12px var(--shadow);
+  padding-top: clamp(32px, 6vw, 56px);
+}
+
 /* ── Colonne ───────────────────────────────────────────────── */
 .page {
   max-width: 680px;
   margin: 0 auto;
-  padding: clamp(40px, 8vw, 96px) 22px clamp(40px, 6vw, 72px);
+  padding: 0 22px clamp(40px, 6vw, 72px);
 }
 
 .muted {
@@ -86,9 +134,9 @@ button:focus-visible {
 /* ── En-tête ───────────────────────────────────────────────── */
 .header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
   margin-bottom: 40px;
 }
 
@@ -99,13 +147,23 @@ button:focus-visible {
   object-fit: cover;
   object-position: 50% 20%;
   background: var(--placeholder);
+  border: 4px solid var(--bg);
+  box-sizing: content-box;
   flex-shrink: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-title);
+  font-weight: 500;
+  color: var(--title);
+  -webkit-text-stroke: 0.035em var(--title);
+  letter-spacing: -0.01em;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 30px;
-  font-weight: 600;
+  font-size: clamp(38px, 7vw, 50px);
   line-height: 1.2;
 }
 
@@ -144,6 +202,10 @@ button:focus-visible {
   text-decoration-thickness: 1px;
 }
 
+.nav .lang--next {
+  margin-left: 18px;
+}
+
 .nav .lang:hover {
   color: var(--ink);
 }
@@ -158,10 +220,10 @@ section {
   scroll-margin-top: 24px;
 }
 
+
 h2 {
-  margin: 0 0 20px;
-  font-size: 22px;
-  font-weight: 600;
+  margin: 0 0 22px;
+  font-size: clamp(30px, 5vw, 36px);
   line-height: 1.3;
 }
 
@@ -178,13 +240,48 @@ h3 {
   margin-bottom: 20px;
 }
 
+/* Icône au-dessus du nom, alignée à gauche ; domaine à droite du nom */
+.projects h3 {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.project-name {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
 .project-icon {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  margin-right: 10px;
-  vertical-align: -4px;
+  width: auto;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tools {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-note {
+  margin-left: 8px;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.links a + a {
+  margin-left: 18px;
+}
+
+.project-label {
+  font-weight: 400;
+  font-size: 16px;
 }
 
 .projects p {

@@ -41,11 +41,10 @@ export default function YourCapPage() {
           N&apos;oubliez plus jamais qui vous doit quoi. Gérez vos prêts et emprunts personnels en toute
           sécurité : sans internet, sans compte, sans compromis sur votre vie privée.
         </p>
-        <p style={{ margin: "16px 0 0" }}>
+        <p className="links" style={{ margin: "16px 0 0" }}>
           <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
             Télécharger sur Google Play
           </a>
-          <span className="muted">{" · "}</span>
           <Link href="/yourcap/privacy">Politique de confidentialité</Link>
         </p>
       </header>
